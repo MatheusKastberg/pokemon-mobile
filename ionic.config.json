@@ -1,0 +1,7 @@
+{
+  "name": "pokemon-mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

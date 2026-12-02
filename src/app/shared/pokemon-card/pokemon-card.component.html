@@ -1,0 +1,33 @@
+@if (pokemon(); as pokemon) {
+  <article class="pokemon-card">
+    <div class="pokemon-card__spotlight">
+      @if (pokemon.imagem) {
+        <img
+          class="pokemon-card__imagem"
+          [src]="pokemon.imagem"
+          [alt]="'Imagem do Pokémon ' + pokemon.nome"
+          width="180"
+          height="180"
+          loading="lazy"
+        />
+      } @else {
+        <span class="pokemon-card__placeholder" aria-hidden="true"></span>
+      }
+    </div>
+
+    <header class="pokemon-card__cabecalho">
+      <span class="pokemon-card__id">#{{ pokemon.id }}</span>
+      <h2 class="pokemon-card__nome">{{ pokemon.nome }}</h2>
+    </header>
+
+    <div class="pokemon-card__dados">
+      <div class="pokemon-card__dado">
+        <ion-icon class="pokemon-card__dado-icone" name="scale" aria-hidden="true"></ion-icon>
+        <span class="pokemon-card__dado-rotulo">Peso</span>
+        <span class="pokemon-card__dado-valor">
+          {{ pokemon.pesoKg | number: '1.1-1' : 'pt-BR' }} kg
+        </span>
+      </div>
+    </div>
+  </article>
+}

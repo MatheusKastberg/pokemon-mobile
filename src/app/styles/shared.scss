@@ -1,0 +1,235 @@
+/*
+ * Estilos globais do aplicativo Pokémon Aleatório.
+ *
+ * Este arquivo concentra a "linguagem visual" compartilhada pelas duas telas
+ * (cabeçalho, botão de busca, estados de carregamento/erro/vazio e o símbolo
+ * da Pokéball desenhado em CSS). As particularidades de cada página ficam nos
+ * arquivos `*.page.scss` das respective telas.
+ */
+
+/* Cabeçalho ---------------------------------------------------------------- */
+
+.app-header ion-toolbar {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+  --border-color: transparent;
+  --min-height: 58px;
+}
+
+.app-title {
+  align-items: center;
+  display: flex;
+  font-size: 1.05rem;
+  font-weight: 700;
+  gap: 10px;
+  justify-content: center;
+  letter-spacing: 0.01em;
+}
+
+/* Pokéball desenhada com CSS ------------------------------------------------ */
+
+.pokeball {
+  background: linear-gradient(
+    to bottom,
+    var(--ion-color-primary) 0 45%,
+    #22272e 45% 55%,
+    #f4f6fb 55% 100%
+  );
+  border: 3px solid #22272e;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  height: 56px;
+  position: relative;
+  width: 56px;
+}
+
+.pokeball::after {
+  background: #f4f6fb;
+  border: 3px solid #22272e;
+  border-radius: 50%;
+  content: '';
+  height: 30%;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 30%;
+}
+
+.pokeball--mini {
+  border-width: 2px;
+  height: 22px;
+  width: 22px;
+}
+
+.pokeball--vazio {
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+  height: 92px;
+  width: 92px;
+}
+
+/* Bloco de apresentação ----------------------------------------------------- */
+
+.hero {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.hero__titulo {
+  color: var(--app-text);
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.hero__texto {
+  color: var(--app-text-muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  margin: 0 auto;
+  max-width: 42ch;
+}
+
+/* Botão principal ----------------------------------------------------------- */
+
+.botao-buscar {
+  --background: var(--ion-color-primary);
+  --background-hover: var(--ion-color-primary-shade);
+  --background-activated: var(--ion-color-primary-shade);
+  --border-radius: 14px;
+  --box-shadow: 0 10px 22px rgba(238, 28, 37, 0.32);
+  --color: var(--ion-color-primary-contrast);
+  font-weight: 700;
+  height: 50px;
+  margin-bottom: 22px;
+}
+
+.botao-buscar__spinner {
+  margin-inline-end: 10px;
+  vertical-align: middle;
+}
+
+/* Busca manual por nome ou ID ---------------------------------------------- */
+
+.pesquisa {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+  margin-bottom: 22px;
+  padding: 18px 18px 20px;
+}
+
+.pesquisa__titulo {
+  align-items: center;
+  color: var(--app-text-muted);
+  display: flex;
+  font-size: 0.78rem;
+  font-weight: 700;
+  gap: 10px;
+  justify-content: center;
+  letter-spacing: 0.08em;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+
+.pesquisa__campo {
+  margin-bottom: 12px;
+}
+
+.pesquisa__botao {
+  --border-radius: 12px;
+  font-weight: 700;
+  height: 44px;
+}
+
+/* Estados ------------------------------------------------------------------- */
+
+.carregando-box,
+.erro-box,
+.estado-vazio {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+  text-align: center;
+}
+
+.carregando-box {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 38px 20px;
+}
+
+.carregando-box__spinner {
+  color: var(--ion-color-primary);
+}
+
+.carregando-box__texto {
+  color: var(--app-text-muted);
+  font-weight: 600;
+  margin: 0;
+}
+
+.erro-box {
+  align-items: center;
+  border-color: rgba(220, 38, 38, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 32px 20px;
+}
+
+.erro-box__icone {
+  color: var(--ion-color-danger);
+  font-size: 2.4rem;
+}
+
+.erro-box__titulo {
+  color: var(--app-text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.erro-box__mensagem {
+  color: var(--app-text-muted);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 38ch;
+}
+
+.erro-box__botao {
+  --border-radius: 12px;
+  margin-top: 6px;
+}
+
+.estado-vazio {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 34px 20px;
+}
+
+.estado-vazio__titulo {
+  color: var(--app-text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.estado-vazio__texto {
+  color: var(--app-text-muted);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 36ch;
+}
+
+.estado-vazio__texto strong {
+  color: var(--app-text);
+}

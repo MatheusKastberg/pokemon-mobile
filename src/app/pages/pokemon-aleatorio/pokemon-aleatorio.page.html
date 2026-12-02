@@ -1,0 +1,91 @@
+<ion-header class="app-header">
+  <ion-toolbar>
+    <ion-title class="app-title">
+      <span class="pokeball pokeball--mini" aria-hidden="true"></span>
+      Pokémon Aleatório
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="app-content">
+  <main class="page">
+    <section class="hero">
+      <h1 class="hero__titulo">Descubra um Pokémon aleatório</h1>
+      <p class="hero__texto">
+        Sorteie um Pokémon de 1 a 100 na PokéAPI ou pesquise pelo nome e pelo ID.
+      </p>
+    </section>
+
+    <ion-button
+      expand="block"
+      class="botao-buscar"
+      [disabled]="carregando()"
+      (click)="buscarPokemon()"
+    >
+      @if (carregando()) {
+        <ion-spinner class="botao-buscar__spinner" name="crescent" aria-hidden="true"></ion-spinner>
+      }
+      Buscar Pokémon
+    </ion-button>
+
+    <section class="pesquisa">
+      <p class="pesquisa__titulo">ou pesquise um Pokémon específico</p>
+
+      <ion-input
+        class="pesquisa__campo"
+        type="text"
+        label="Nome ou ID"
+        labelPlacement="stacked"
+        placeholder="Ex.: pikachu ou 25"
+        autocomplete="off"
+        maxlength="24"
+        [(ngModel)]="termoBusca"
+        [disabled]="carregando()"
+        (keyup.enter)="buscarPorTermo()"
+      ></ion-input>
+
+      <ion-button
+        expand="block"
+        class="pesquisa__botao"
+        fill="outline"
+        [disabled]="carregando()"
+        (click)="buscarPorTermo()"
+      >
+        <ion-icon slot="start" name="search" aria-hidden="true"></ion-icon>
+        Pesquisar
+      </ion-button>
+    </section>
+
+    <section class="resultado" aria-live="polite">
+      @if (carregando()) {
+        <div class="carregando-box">
+          <ion-spinner class="carregando-box__spinner" name="crescent" aria-hidden="true"></ion-spinner>
+          <p class="carregando-box__texto">Buscando Pokémon...</p>
+        </div>
+      } @else if (erro()) {
+        <div class="erro-box" role="alert">
+          <ion-icon class="erro-box__icone" name="alert-circle-outline" aria-hidden="true"></ion-icon>
+          <h2 class="erro-box__titulo">Ops! Não foi possível buscar</h2>
+          <p class="erro-box__mensagem">{{ erro() }}</p>
+          @if (!erroDeValidacao()) {
+            <ion-button class="erro-box__botao" fill="outline" (click)="tentarNovamente()">
+              <ion-icon slot="start" name="refresh" aria-hidden="true"></ion-icon>
+              Tentar novamente
+            </ion-button>
+          }
+        </div>
+      } @else if (!pokemon()) {
+        <div class="estado-vazio">
+          <span class="pokeball pokeball--vazio" aria-hidden="true"></span>
+          <h2 class="estado-vazio__titulo">Nenhum Pokémon ainda</h2>
+          <p class="estado-vazio__texto">
+            Toque em <strong>Buscar Pokémon</strong> para sortear um Pokémon ou use a pesquisa por
+            nome e ID.
+          </p>
+        </div>
+      } @else {
+        <app-pokemon-card [pokemon]="pokemon()"></app-pokemon-card>
+      }
+    </section>
+  </main>
+</ion-content>

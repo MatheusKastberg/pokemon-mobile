@@ -1,0 +1,13 @@
+/* Layout específico da tela "Outro Pokémon". */
+
+.page {
+  margin: 0 auto;
+  max-width: 560px;
+  padding: 28px 18px 40px;
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding: 40px 24px 56px;
+  }
+}

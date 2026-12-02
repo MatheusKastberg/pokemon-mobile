@@ -1,0 +1,17 @@
+/* Ajustes visuais da barra de abas. */
+
+.app-tab-bar {
+  --background: var(--app-surface);
+  --border: 1px solid var(--app-border);
+  height: 58px;
+  padding-top: 4px;
+}
+
+.app-tab-bar ion-tab-button {
+  --color: var(--app-text-muted);
+  --color-selected: var(--ion-color-primary);
+}
+
+.app-tab-bar ion-icon {
+  font-size: 1.25rem;
+}
